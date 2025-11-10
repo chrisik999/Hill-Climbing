@@ -14,6 +14,24 @@ public class FitnessFunction {
      * @return the makespan of the schedule
      */
     int calculateMakespan(List<List<Integer>> schedule) {
-        throw new UnsupportedOperationException("Implement me");
+        if (schedule == null || schedule.isEmpty()) {
+            return 0;
+        }
+
+        int max = 0;
+        for (List<Integer> machine : schedule) {
+            int sum = 0;
+            if (machine != null) {
+                for (Integer job : machine) {
+                    if (job != null) {
+                        sum += job;
+                    }
+                }
+            }
+            if (sum > max) {
+                max = sum;
+            }
+        }
+        return max;
     }
 }
