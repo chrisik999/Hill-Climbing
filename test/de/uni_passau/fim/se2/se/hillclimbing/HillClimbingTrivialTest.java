@@ -38,6 +38,7 @@ public class HillClimbingTrivialTest {
         List<List<Integer>> schedule = generator.generateSchedule(jobs, numMachines);
         assertThat(schedule).isNotEmpty();
         assertThat(schedule).hasSize(1);
+        // index-based assertion is acceptable here; keeps types clear for containsExactly
         assertThat(schedule.get(0)).containsExactly(7);
         assertThat(fitness.calculateMakespan(schedule)).isEqualTo(7);
 
@@ -58,9 +59,8 @@ public class HillClimbingTrivialTest {
 
         List<List<Integer>> schedule = generator.generateSchedule(jobs, numMachines);
         assertThat(schedule).hasSize(3);
-        assertThat(schedule.get(0)).isEmpty();
-        assertThat(schedule.get(1)).isEmpty();
-        assertThat(schedule.get(2)).isEmpty();
+        // assert all machines are empty
+        assertThat(schedule).allMatch(List::isEmpty);
         assertThat(fitness.calculateMakespan(schedule)).isZero();
 
         List<List<Integer>> optimized = hc.optimize(jobs, numMachines, 5);
@@ -68,4 +68,3 @@ public class HillClimbingTrivialTest {
         assertThat(fitness.calculateMakespan(optimized)).isZero();
     }
 }
-
