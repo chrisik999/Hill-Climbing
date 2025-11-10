@@ -25,8 +25,9 @@ public final class HillClimbing {
      * @return the optimal schedule
      */
     public List<List<Integer>> optimize(int[] jobs, int numMachines, int maxIterations) {
+        // allow zero machines: return the generated schedule (empty) instead of throwing
         if (numMachines <= 0) {
-            throw new IllegalArgumentException("numMachines must be > 0");
+            return generator.generateSchedule(jobs, numMachines);
         }
 
         // initial solution
@@ -81,6 +82,9 @@ public final class HillClimbing {
      * @return ArrayList deep copy of the given schedule
      */
     private List<List<Integer>> deepCopySchedule(List<List<Integer>> schedule) {
+        if (schedule == null) {
+            return new ArrayList<>();
+        }
         List<List<Integer>> copy = new ArrayList<>(schedule.size());
         for (List<Integer> machine : schedule) {
             copy.add(new ArrayList<>(machine));
