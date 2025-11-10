@@ -17,8 +17,9 @@ public class ScheduleGenerator {
      * @return a random schedule
      */
     public List<List<Integer>> generateSchedule(int[] jobs, int numMachines) {
+        // allow zero machines: return an empty schedule instead of throwing
         if (numMachines <= 0) {
-            throw new IllegalArgumentException("numMachines must be > 0");
+            return new ArrayList<>();
         }
 
         List<List<Integer>> schedule = new ArrayList<>(numMachines);
